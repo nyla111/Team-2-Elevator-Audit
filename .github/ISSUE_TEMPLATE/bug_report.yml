@@ -1,0 +1,70 @@
+name: Bug report
+description: A defect found in Team 2's implementation of the Group 4 SRS
+title: "[BUG] "
+labels: ["bug", "unverified"]
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Requirement ID
+      description: SRS requirement(s) violated, e.g. FR-1.15, SEC-2.10. Write "none" for crashes or install problems.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Mode 1 - Monitoring and passenger service
+        - Mode 2 - Access control and security
+        - Mode 3 - Emergency and safety
+        - Mode 4 - Fault and maintenance
+        - Mode 5 - Analytics and audit
+        - Non-functional (performance, capacity, availability)
+        - Frontend / UI
+        - Install / docs
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: "High: safety, security or core function broken. Medium: requirement not met, workaround exists. Low: minor, cosmetic or docs."
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit tested
+      description: Short commit hash of upstream main you tested
+      placeholder: 7e1b7a6
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact API calls, UI actions or test script. Someone else must be able to repeat it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result (per SRS)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Logs, screenshots, failing test, and the code location (link to file and line) if known.
