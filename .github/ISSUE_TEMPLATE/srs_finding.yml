@@ -1,0 +1,38 @@
+name: SRS review finding
+description: An ambiguity, inconsistency, or gap in the Group 4 SRS itself
+title: "[SRS] "
+labels: ["srs-review", "unverified"]
+body:
+  - type: input
+    id: requirement
+    attributes:
+      label: Section / requirement ID
+      placeholder: e.g. FR-1.21, Table 5
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Ambiguous
+        - Inconsistent with another requirement
+        - Incomplete / missing
+        - Not testable
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Quote the requirement briefly and explain the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on implementation or testing
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
