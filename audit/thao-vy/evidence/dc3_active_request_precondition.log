@@ -1,0 +1,8 @@
+Targeted quality-gate reproduction of the confirmed DC-3 request-state issue.
+Invocation used PYTHONPATH=., an explicit non-routable DATABASE_URL, faulthandler_timeout=5, a 15-second outer bound, and --confcutdir to prevent DB teardown. This simulator-only case does not require PostgreSQL.
+
+Test: test_emr36_fire_blocks_active_hall_request_for_reconciliation
+Precondition assertions: passed; request was ASSIGNED and had an assigned car before FIRE.
+Observed after FIRE: status QUEUED, assigned_car is None.
+SRS expected state: BLOCKED/REQUIRES_RECONCILIATION (Table 5, PDF p. 27).
+Result: one expected product assertion failure; pytest reported 1 failed in 8.85 seconds. No timeout occurred. A pytest cache-write warning was caused by the read-only cache mount and is unrelated to the product assertion.

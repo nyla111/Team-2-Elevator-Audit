@@ -1,0 +1,10 @@
+Quality-gate probe; superseded API positive-control test, run with non-routable safety DSN and 20-second timeout.
+The disposable PostgreSQL data directory was absent in this session. This attempt is not a product test result.
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_allows_open_at_valid_current_floor
+EXIT=124 (external timeout after 20 seconds; no pytest result)

@@ -1,0 +1,226 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/Team-2-Elevator-Audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/d/Team-2-Elevator-Audit
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_rejects_door_open_at_invalid_floor FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_does_not_acknowledge_open_at_invalid_floor FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr314_stuck_car_does_not_start_medical_responder_run FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr314_api_stuck_confirmation_suppresses_medical_run FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_fire_blocks_active_hall_request_for_reconciliation FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_api_fire_keeps_active_hall_request_blocked FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr115_obstruction_stays_inhibited_and_warns_after_ten_seconds PASSED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr315_every_repeated_trigger_is_recorded_with_one_alert PASSED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr39_stuck_incident_requires_acknowledge_and_recovery_before_service PASSED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr313_fire_resolution_does_not_clear_active_stuck_incident PASSED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_security_decision_fails_closed_when_database_pool_is_unavailable PASSED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_admin_only_medical_override_rejects_missing_authentication PASSED
+
+=================================== FAILURES ===================================
+________________ test_fr116_rejects_door_open_at_invalid_floor _________________
+
+    def test_fr116_rejects_door_open_at_invalid_floor() -> None:
+        """FR-1.16, PDF p. 15: normal OPEN requires latest valid floor state."""
+        sim = OperationalSimulator(load_from_db=False)
+        sim.cars["E1"].current_floor = 31
+    
+>       with pytest.raises(OperationalError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OperationalError
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:23: Failed
+__________ test_fr116_api_does_not_acknowledge_open_at_invalid_floor ___________
+
+    def test_fr116_api_does_not_acknowledge_open_at_invalid_floor() -> None:
+        """FR-1.16, PDF p. 15: the HTTP path must enforce the floor precondition too."""
+        operational_simulator.reset()
+        operational_simulator.cars["E1"].current_floor = 31
+        try:
+            response = asyncio.run(
+                AsgiClient(app).post(
+                    "/api/v1/operational/doors",
+                    json_body={"elevator_id": "E1", "action": "OPEN"},
+                )
+            )
+>           assert response.status_code == 409
+E           assert 200 == 409
+E            +  where 200 = AsgiResponse(status_code=200, headers={'content-length': '1780', 'content-type': 'application/json', 'vary': 'Origin'}, body=b'{"source":"labelled-test-stub","sim_tick":0,"active_requests":0,"backlog_limit":100,"backlog_exceeded":false,"backlog_count":0,"elevators":[{"elevator_id":"E1","state":"IN_SERVICE","current_floor":31,"direction":"IDLE","door_state":"OPEN","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E2","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E3","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E4","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E5","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."}]}').status_code
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:38: AssertionError
+__________ test_emr314_stuck_car_does_not_start_medical_responder_run __________
+
+    def test_emr314_stuck_car_does_not_start_medical_responder_run() -> None:
+        """EMR-3.13/3.14, PDF pp. 25–26: stuck response supersedes medical travel."""
+        sim = OperationalSimulator(load_from_db=False)
+        help_incident = sim.trigger_emergency("E1", "HELP")
+        stuck = sim.confirm_help_as_stuck(help_incident["incident_id"], actor="ADMIN")
+    
+        sim.trigger_emergency("E1", "MEDICAL")
+    
+        assert sim.incidents[stuck["incident_id"]].kind == "STUCK_CAR"
+>       assert sim.cars["E1"].medical_run is False
+E       AssertionError: assert True is False
+E        +  where True = Car(elevator_id='E1', current_floor=1, direction='IDLE', door_state='CLOSED', availability='EMERGENCY_UNAVAILABLE', connected=True, last_seen_tick=0, stops=[Stop(floor=1, kind='MEDICAL', request_id='1c8e1c9d-fa7a-4046-98a5-3441f9216de5')], dwell_remaining=0, medical_run=True, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='Medical assistance requested (stub)').medical_run
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:53: AssertionError
+__________ test_emr314_api_stuck_confirmation_suppresses_medical_run ___________
+
+    def test_emr314_api_stuck_confirmation_suppresses_medical_run() -> None:
+        """API-level EMR-3.13/3.14 reproduction through the Admin confirmation path."""
+        async def scenario() -> None:
+            async with api_test_session() as client:
+                admin_token = await login_dashboard(client, "ADMIN-CARD-0001")
+                help_resp = await client.post(
+                    "/api/v1/operational/emergency/trigger",
+                    json_body={"elevator_id": "E1", "option": "HELP"},
+                )
+                incident_id = help_resp.json()["incident"]["incident_id"]
+                stuck_resp = await client.post(
+                    "/api/v1/operational/incidents/confirm-stuck",
+                    headers=bearer(admin_token),
+                    json_body={"incident_id": incident_id},
+                )
+                assert stuck_resp.status_code == 200
+                medical_resp = await client.post(
+                    "/api/v1/operational/emergency/trigger",
+                    json_body={"elevator_id": "E1", "option": "MEDICAL"},
+                )
+                assert medical_resp.status_code == 201
+                assert operational_simulator.cars["E1"].medical_run is False
+                assert not any(s.kind == "MEDICAL" for s in operational_simulator.cars["E1"].stops)
+    
+>       asyncio.run(scenario())
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario() -> None:
+        async with api_test_session() as client:
+            admin_token = await login_dashboard(client, "ADMIN-CARD-0001")
+            help_resp = await client.post(
+                "/api/v1/operational/emergency/trigger",
+                json_body={"elevator_id": "E1", "option": "HELP"},
+            )
+            incident_id = help_resp.json()["incident"]["incident_id"]
+            stuck_resp = await client.post(
+                "/api/v1/operational/incidents/confirm-stuck",
+                headers=bearer(admin_token),
+                json_body={"incident_id": incident_id},
+            )
+            assert stuck_resp.status_code == 200
+            medical_resp = await client.post(
+                "/api/v1/operational/emergency/trigger",
+                json_body={"elevator_id": "E1", "option": "MEDICAL"},
+            )
+            assert medical_resp.status_code == 201
+>           assert operational_simulator.cars["E1"].medical_run is False
+E           AssertionError: assert True is False
+E            +  where True = Car(elevator_id='E1', current_floor=1, direction='IDLE', door_state='CLOSED', availability='EMERGENCY_UNAVAILABLE', connected=True, last_seen_tick=0, stops=[Stop(floor=1, kind='MEDICAL', request_id='7f45b543-1831-4ac3-b463-da8473520662')], dwell_remaining=0, medical_run=True, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='Medical assistance requested (stub)').medical_run
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:78: AssertionError
+________ test_emr36_fire_blocks_active_hall_request_for_reconciliation _________
+
+    def test_emr36_fire_blocks_active_hall_request_for_reconciliation() -> None:
+        """EMR-3.3/3.6, PDF pp. 22–23 and Table 5 p. 27: fire blocks active calls."""
+        sim = OperationalSimulator(load_from_db=False)
+        request, _ = sim.submit_hall_call(origin_floor=10, direction="UP")
+    
+        sim.building_emergency("FIRE")
+    
+        state = sim.hall_call_status(request["request_id"])
+>       assert state["status"] == "BLOCKED/REQUIRES_RECONCILIATION"
+E       AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+E         
+E         - BLOCKED/REQUIRES_RECONCILIATION
+E         + QUEUED
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:92: AssertionError
+____________ test_emr36_api_fire_keeps_active_hall_request_blocked _____________
+
+    def test_emr36_api_fire_keeps_active_hall_request_blocked() -> None:
+        """API-level Table 5 fire request-state check with the real audit database."""
+        async def scenario() -> None:
+            async with api_test_session() as client:
+                admin_token = await login_dashboard(client, "ADMIN-CARD-0001")
+                hall_resp = await client.post(
+                    "/api/v1/operational/hall-calls",
+                    json_body={"origin_floor": 10, "direction": "UP", "call_type": "ORDINARY"},
+                )
+                request_id = hall_resp.json()["request"]["request_id"]
+                fire_resp = await client.post(
+                    "/api/v1/operational/stub/building-event",
+                    headers=bearer(admin_token),
+                    json_body={"kind": "FIRE"},
+                )
+                assert fire_resp.status_code == 200
+                status_resp = await client.get(f"/api/v1/operational/hall-calls/{request_id}")
+                assert status_resp.json()["request"]["status"] == "BLOCKED/REQUIRES_RECONCILIATION"
+    
+>       asyncio.run(scenario())
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    async def scenario() -> None:
+        async with api_test_session() as client:
+            admin_token = await login_dashboard(client, "ADMIN-CARD-0001")
+            hall_resp = await client.post(
+                "/api/v1/operational/hall-calls",
+                json_body={"origin_floor": 10, "direction": "UP", "call_type": "ORDINARY"},
+            )
+            request_id = hall_resp.json()["request"]["request_id"]
+            fire_resp = await client.post(
+                "/api/v1/operational/stub/building-event",
+                headers=bearer(admin_token),
+                json_body={"kind": "FIRE"},
+            )
+            assert fire_resp.status_code == 200
+            status_resp = await client.get(f"/api/v1/operational/hall-calls/{request_id}")
+>           assert status_resp.json()["request"]["status"] == "BLOCKED/REQUIRES_RECONCILIATION"
+E           AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+E             
+E             - BLOCKED/REQUIRES_RECONCILIATION
+E             + QUEUED
+
+tests/audit_thao_vy/test_emergency_door_regressions.py:113: AssertionError
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_rejects_door_open_at_invalid_floor - Failed: DID NOT RAISE OperationalError
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_does_not_acknowledge_open_at_invalid_floor - assert 200 == 409
+ +  where 200 = AsgiResponse(status_code=200, headers={'content-length': '1780', 'content-type': 'application/json', 'vary': 'Origin'}, body=b'{"source":"labelled-test-stub","sim_tick":0,"active_requests":0,"backlog_limit":100,"backlog_exceeded":false,"backlog_count":0,"elevators":[{"elevator_id":"E1","state":"IN_SERVICE","current_floor":31,"direction":"IDLE","door_state":"OPEN","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E2","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E3","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E4","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."},{"elevator_id":"E5","state":"IN_SERVICE","current_floor":1,"direction":"IDLE","door_state":"CLOSED","available":true,"target_floor":null,"pending_stops":0,"active_fault":null,"medical_run":false,"rescue_active":false,"message_to_occupants":"","message":"Software test-stub state; not connected to physical elevator equipment."}]}').status_code
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr314_stuck_car_does_not_start_medical_responder_run - AssertionError: assert True is False
+ +  where True = Car(elevator_id='E1', current_floor=1, direction='IDLE', door_state='CLOSED', availability='EMERGENCY_UNAVAILABLE', connected=True, last_seen_tick=0, stops=[Stop(floor=1, kind='MEDICAL', request_id='1c8e1c9d-fa7a-4046-98a5-3441f9216de5')], dwell_remaining=0, medical_run=True, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='Medical assistance requested (stub)').medical_run
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr314_api_stuck_confirmation_suppresses_medical_run - AssertionError: assert True is False
+ +  where True = Car(elevator_id='E1', current_floor=1, direction='IDLE', door_state='CLOSED', availability='EMERGENCY_UNAVAILABLE', connected=True, last_seen_tick=0, stops=[Stop(floor=1, kind='MEDICAL', request_id='7f45b543-1831-4ac3-b463-da8473520662')], dwell_remaining=0, medical_run=True, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='Medical assistance requested (stub)').medical_run
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_fire_blocks_active_hall_request_for_reconciliation - AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+  
+  - BLOCKED/REQUIRES_RECONCILIATION
+  + QUEUED
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_api_fire_keeps_active_hall_request_blocked - AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+  
+  - BLOCKED/REQUIRES_RECONCILIATION
+  + QUEUED
+========================= 6 failed, 6 passed in 5.09s ==========================
+Command exited with non-zero status 1
+ELAPSED=19.23 sec

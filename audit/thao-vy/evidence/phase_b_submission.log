@@ -1,0 +1,515 @@
+Audit DB verified: srems_audit_thao_vy|127.0.0.1|55432|srems_audit_thao_vy
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/Team-2-Elevator-Audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/d/Team-2-Elevator-Audit
+plugins: anyio-4.16.0
+collecting ... collected 42 items
+
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api stuck-medical observations: {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1}; stayed isolated after stuck resolution; eligible after both resolved
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_open] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_dwell] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_expiry] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_cancel] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_repeated_active_observation_does_not_reset_obstruction_timer FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_obstruction_clear_and_retrigger_warns_for_new_episode PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_normal_open_requires_served_current_floor[E5--1-False] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_normal_open_requires_served_current_floor[E1-8-True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[FIRE] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[POWER_FAILURE] FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-False] FIRE, acknowledged=False: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-True] FIRE, acknowledged=True: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[POWER_FAILURE-True] POWER_FAILURE, acknowledged=True: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[FIRE-True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[FIRE-False] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[POWER_FAILURE-True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[POWER_FAILURE-False] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[COMMUNICATION_LOSS-True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_higher_mode_inhibits_responder_in_both_event_orders[COMMUNICATION_LOSS-False] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_failed_connection_reconcile_does_not_change_request_outcomes PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_connection_loss_remains_reconcilable_after_higher_state_was_resolved FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_obstruction_cannot_be_resolved_until_it_clears FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_false_alarm_is_terminal_and_does_not_escalate FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_unresolved_incident_records_security_renotification[False] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_unresolved_incident_records_security_renotification[True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_repeat_alert_window_is_per_car_and_fourth_trigger_counts[59-True] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_repeat_alert_window_is_per_car_and_fourth_trigger_counts[61-False] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_repeat_alert_links_all_four_trigger_records FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_staff_scope_and_override_decision_match_audit PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_cardless_emergency_visible_in_frontend_feeds[HELP] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_cardless_emergency_visible_in_frontend_feeds[MEDICAL] PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_e5_medical_replaces_service_trip_with_default_responder_run PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_medical_on_rescue_car_cancels_existing_dispatch PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_closed_incident_does_not_escalate_after_reload FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_reconcile_rejected_by_active_fire_preserves_unknown_request FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch Fire resolve HTTP 200; available=[('E1', True), ('E2', True), ('E3', True), ('E4', True), ('E5', True)]
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_obstruction_timer_brackets_default_and_records_equality warning_at_exactly_10=True
+PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_fifth_press_does_not_duplicate_alert_or_remove_help_car PASSED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_incident_must_not_report_invalid_floor_as_valid_context FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_help_confirmation_links_requests_acquired_since_original_press FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_does_not_acknowledge_open_at_invalid_floor FAILED
+
+=================================== FAILURES ===================================
+______________ test_p0_stuck_medical_off_floor_through_admin_api _______________
+tests/audit_thao_vy/test_phase_b_emergency.py:94: in test_p0_stuck_medical_off_floor_through_admin_api
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:92: in scenario
+    _assert_stuck_medical_response(operational_simulator, stuck_id, medical.json()["incident"]["incident_id"])
+tests/audit_thao_vy/test_phase_b_emergency.py:59: in _assert_stuck_medical_response
+    assert actual == {
+E   AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+E     
+E     Differing items:
+E     {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+E     {'medical_stops': [1]} != {'medical_stops': []}
+E     {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+E     {'arrivals': 1} != {'arrivals': 0}
+E     {'medical_run': True} != {'medical_run': False}
+E     {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E     -     'medical_run': False,
+E     ?                    ^^^^
+E     +     'medical_run': True,
+E     ?                    ^^^
+E     -     'medical_stops': [],
+E     ?                       --
+E     +     'medical_stops': [
+E     +         1,
+E     +     ],
+E     -     'medical_acks': [],
+E     ?                      --
+E     +     'medical_acks': [
+E     +         'ACKNOWLEDGED',
+E     +     ],
+E           'trajectory': [
+E               (
+E     -             8,
+E     ?             ^
+E     +             7,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             6,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             5,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             4,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             3,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             2,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             1,
+E     ?             ^
+E     -             'CLOSED',
+E     ?              -- ^ ^
+E     +             'OPEN',
+E     ?               ^ ^
+E               ),
+E           ],
+E     -     'executed_trips': [],
+E     ?                        --
+E     +     'executed_trips': [
+E     +         (
+E     +             8,
+E     +             1,
+E     +         ),
+E     +     ],
+E     -     'arrivals': 0,
+E     ?                 ^
+E     +     'arrivals': 1,
+E     ?                 ^
+E       }
+____ test_p0_obstruction_state_survives_door_and_rescue_paths[normal_open] _____
+tests/audit_thao_vy/test_phase_b_emergency.py:129: in test_p0_obstruction_state_survives_door_and_rescue_paths
+    assert car.door_state == "OBSTRUCTED"
+E   AssertionError: assert 'OPEN' == 'OBSTRUCTED'
+E     
+E     - OBSTRUCTED
+E     + OPEN
+____ test_p0_obstruction_state_survives_door_and_rescue_paths[normal_dwell] ____
+tests/audit_thao_vy/test_phase_b_emergency.py:129: in test_p0_obstruction_state_survives_door_and_rescue_paths
+    assert car.door_state == "OBSTRUCTED"
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E     
+E     - OBSTRUCTED
+E     + CLOSED
+___ test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_expiry] ____
+tests/audit_thao_vy/test_phase_b_emergency.py:129: in test_p0_obstruction_state_survives_door_and_rescue_paths
+    assert car.door_state == "OBSTRUCTED"
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E     
+E     - OBSTRUCTED
+E     + CLOSED
+___ test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_cancel] ____
+tests/audit_thao_vy/test_phase_b_emergency.py:129: in test_p0_obstruction_state_survives_door_and_rescue_paths
+    assert car.door_state == "OBSTRUCTED"
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E     
+E     - OBSTRUCTED
+E     + CLOSED
+_____ test_p0_repeated_active_observation_does_not_reset_obstruction_timer _____
+tests/audit_thao_vy/test_phase_b_emergency.py:138: in test_p0_repeated_active_observation_does_not_reset_obstruction_timer
+    assert any(i.kind == "DOOR_OBSTRUCTION" for i in sim.incidents.values())
+E   assert False
+E    +  where False = any(<generator object test_p0_repeated_active_observation_does_not_reset_obstruction_timer.<locals>.<genexpr> at 0x702492675220>)
+________ test_p0_normal_open_requires_served_current_floor[E5--1-False] ________
+tests/audit_thao_vy/test_phase_b_emergency.py:161: in test_p0_normal_open_requires_served_current_floor
+    assert sim.cars[car_id].door_state == "CLOSED"
+E   AssertionError: assert 'OPEN' == 'CLOSED'
+E     
+E     - CLOSED
+E     + OPEN
+_ test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[FIRE] _
+tests/audit_thao_vy/test_phase_b_emergency.py:187: in test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch
+    assert {
+E   AssertionError: assert {'ordinary': 'QUEUED', 'freight': 'QUEUED', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'} == {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION', 'freight': 'BLOCKED/REQUIRES_RECONCILIATION', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     
+E     Common items:
+E     {'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     Differing items:
+E     {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E     -     'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION',
+E     -     'freight': 'BLOCKED/REQUIRES_RECONCILIATION',
+E     +     'ordinary': 'QUEUED',
+E     +     'freight': 'QUEUED',
+E           'car': 'BLOCKED/REQUIRES_RECONCILIATION',
+E       }
+_ test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[POWER_FAILURE] _
+tests/audit_thao_vy/test_phase_b_emergency.py:187: in test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch
+    assert {
+E   AssertionError: assert {'ordinary': 'QUEUED', 'freight': 'QUEUED', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'} == {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION', 'freight': 'BLOCKED/REQUIRES_RECONCILIATION', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     
+E     Common items:
+E     {'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     Differing items:
+E     {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E     -     'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION',
+E     -     'freight': 'BLOCKED/REQUIRES_RECONCILIATION',
+E     +     'ordinary': 'QUEUED',
+E     +     'freight': 'QUEUED',
+E           'car': 'BLOCKED/REQUIRES_RECONCILIATION',
+E       }
+____ test_p0_building_recovery_requires_mode_specific_evidence[FIRE-False] _____
+tests/audit_thao_vy/test_phase_b_emergency.py:206: in test_p0_building_recovery_requires_mode_specific_evidence
+    assert all(not sim._eligible(car) for car in sim.cars.values())
+E   assert False
+E    +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x7024923373e0>)
+_____ test_p0_building_recovery_requires_mode_specific_evidence[FIRE-True] _____
+tests/audit_thao_vy/test_phase_b_emergency.py:206: in test_p0_building_recovery_requires_mode_specific_evidence
+    assert all(not sim._eligible(car) for car in sim.cars.values())
+E   assert False
+E    +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x702492337a00>)
+_ test_p0_building_recovery_requires_mode_specific_evidence[POWER_FAILURE-True] _
+tests/audit_thao_vy/test_phase_b_emergency.py:206: in test_p0_building_recovery_requires_mode_specific_evidence
+    assert all(not sim._eligible(car) for car in sim.cars.values())
+E   assert False
+E    +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x702492334580>)
+_ test_p0_connection_loss_remains_reconcilable_after_higher_state_was_resolved _
+tests/audit_thao_vy/test_phase_b_emergency.py:271: in test_p0_connection_loss_remains_reconcilable_after_higher_state_was_resolved
+    sim.can_reconcile_connection("E1")
+simulation/operational.py:1250: in can_reconcile_connection
+    raise OperationalError("Car is not marked STALE")
+E   simulation.operational.OperationalError: Car is not marked STALE
+____________ test_p1_obstruction_cannot_be_resolved_until_it_clears ____________
+tests/audit_thao_vy/test_phase_b_emergency.py:283: in test_p1_obstruction_cannot_be_resolved_until_it_clears
+    assert warning.status == "ACKNOWLEDGED"
+E   AssertionError: assert 'RESOLVED' == 'ACKNOWLEDGED'
+E     
+E     - ACKNOWLEDGED
+E     + RESOLVED
+____________ test_p1_false_alarm_is_terminal_and_does_not_escalate _____________
+tests/audit_thao_vy/test_phase_b_emergency.py:292: in test_p1_false_alarm_is_terminal_and_does_not_escalate
+    assert not any(
+E   assert not True
+E    +  where True = any(<generator object test_p1_false_alarm_is_terminal_and_does_not_escalate.<locals>.<genexpr> at 0x702492871c40>)
+_____________ test_p1_repeat_alert_links_all_four_trigger_records ______________
+tests/audit_thao_vy/test_phase_b_emergency.py:342: in test_p1_repeat_alert_links_all_four_trigger_records
+    assert all(trigger_id in linkage_evidence for trigger_id in trigger_ids)
+E   assert False
+E    +  where False = all(<generator object test_p1_repeat_alert_links_all_four_trigger_records.<locals>.<genexpr> at 0x702492871460>)
+____________ test_p2_closed_incident_does_not_escalate_after_reload ____________
+tests/audit_thao_vy/test_phase_b_emergency.py:493: in test_p2_closed_incident_does_not_escalate_after_reload
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:491: in scenario
+    assert restored.incidents[incident_id].history.count("ESCALATED") == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = <built-in method count of list object at 0x7024927c7a80>('ESCALATED')
+E    +    where <built-in method count of list object at 0x7024927c7a80> = ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'].count
+E    +      where ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'] = Incident(incident_id='b2b30f7f-be04-4bda-849e-9f9853e6b8c2', kind='HELP', elevator_id='E1', status='FALSE_ALARM', severity='HIGH', created_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 330136, tzinfo=datetime.timezone.utc), details='Passenger requested assistance from inside the simulated car', floor=1, acknowledged_by='ADMIN', resolved_by='ADMIN', resolved_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 343922, tzinfo=datetime.timezone.utc), rescue_car_id=None, confirmed=False, escalated=True, acknowledged_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 343922, tzinfo=datetime.timezone.utc), scope='CAR_SPECIFIC', direction='IDLE', trigger_source='PASSENGER_HELP', notification_status='ESCALATED', related_requests=[], history=['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED']).history
+_____ test_p0_reconcile_rejected_by_active_fire_preserves_unknown_request ______
+tests/audit_thao_vy/test_phase_b_emergency.py:509: in test_p0_reconcile_rejected_by_active_fire_preserves_unknown_request
+    assert stored.status == "BLOCKED/REQUIRES_RECONCILIATION"
+E   AssertionError: assert 'FAILED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+E     
+E     - BLOCKED/REQUIRES_RECONCILIATION
+E     + FAILED
+__ test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch __
+tests/audit_thao_vy/test_phase_b_emergency.py:538: in test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:536: in scenario
+    assert all(not car["available"] for car in fleet)
+E   assert False
+E    +  where False = all(<generator object test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch.<locals>.scenario.<locals>.<genexpr> at 0x7024926381e0>)
+_______ test_p1_incident_must_not_report_invalid_floor_as_valid_context ________
+tests/audit_thao_vy/test_phase_b_emergency.py:567: in test_p1_incident_must_not_report_invalid_floor_as_valid_context
+    assert incident["floor"] is None
+E   assert 31 is None
+____ test_p2_help_confirmation_links_requests_acquired_since_original_press ____
+tests/audit_thao_vy/test_phase_b_emergency.py:578: in test_p2_help_confirmation_links_requests_acquired_since_original_press
+    assert assigned["request_id"] in stuck["related_requests"]
+E   AssertionError: assert '2cfc8af1-ab52-4870-9c8c-6762fcae889d' in []
+__________ test_fr116_api_does_not_acknowledge_open_at_invalid_floor ___________
+tests/audit_thao_vy/test_emergency_door_regressions.py:39: in test_fr116_api_does_not_acknowledge_open_at_invalid_floor
+    assert operational_simulator.cars["E1"].door_state != "OPEN"
+E   AssertionError: assert 'OPEN' != 'OPEN'
+E    +  where 'OPEN' = Car(elevator_id='E1', current_floor=31, direction='IDLE', door_state='OPEN', availability='IN_SERVICE', connected=True, last_seen_tick=0, stops=[], dwell_remaining=2, medical_run=False, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').door_state
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api - AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+  
+  Differing items:
+  {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+  {'medical_stops': [1]} != {'medical_stops': []}
+  {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+  {'arrivals': 1} != {'arrivals': 0}
+  {'medical_run': True} != {'medical_run': False}
+  {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'medical_run': False,
+  ?                    ^^^^
+  +     'medical_run': True,
+  ?                    ^^^
+  -     'medical_stops': [],
+  ?                       --
+  +     'medical_stops': [
+  +         1,
+  +     ],
+  -     'medical_acks': [],
+  ?                      --
+  +     'medical_acks': [
+  +         'ACKNOWLEDGED',
+  +     ],
+        'trajectory': [
+            (
+  -             8,
+  ?             ^
+  +             7,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             6,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             5,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             4,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             3,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             2,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             1,
+  ?             ^
+  -             'CLOSED',
+  ?              -- ^ ^
+  +             'OPEN',
+  ?               ^ ^
+            ),
+        ],
+  -     'executed_trips': [],
+  ?                        --
+  +     'executed_trips': [
+  +         (
+  +             8,
+  +             1,
+  +         ),
+  +     ],
+  -     'arrivals': 0,
+  ?                 ^
+  +     'arrivals': 1,
+  ?                 ^
+    }
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_open] - AssertionError: assert 'OPEN' == 'OBSTRUCTED'
+  
+  - OBSTRUCTED
+  + OPEN
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_dwell] - AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+  
+  - OBSTRUCTED
+  + CLOSED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_expiry] - AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+  
+  - OBSTRUCTED
+  + CLOSED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_cancel] - AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+  
+  - OBSTRUCTED
+  + CLOSED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_repeated_active_observation_does_not_reset_obstruction_timer - assert False
+ +  where False = any(<generator object test_p0_repeated_active_observation_does_not_reset_obstruction_timer.<locals>.<genexpr> at 0x702492675220>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_normal_open_requires_served_current_floor[E5--1-False] - AssertionError: assert 'OPEN' == 'CLOSED'
+  
+  - CLOSED
+  + OPEN
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[FIRE] - AssertionError: assert {'ordinary': 'QUEUED', 'freight': 'QUEUED', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'} == {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION', 'freight': 'BLOCKED/REQUIRES_RECONCILIATION', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  
+  Common items:
+  {'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  Differing items:
+  {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION',
+  -     'freight': 'BLOCKED/REQUIRES_RECONCILIATION',
+  +     'ordinary': 'QUEUED',
+  +     'freight': 'QUEUED',
+        'car': 'BLOCKED/REQUIRES_RECONCILIATION',
+    }
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[POWER_FAILURE] - AssertionError: assert {'ordinary': 'QUEUED', 'freight': 'QUEUED', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'} == {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION', 'freight': 'BLOCKED/REQUIRES_RECONCILIATION', 'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  
+  Common items:
+  {'car': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  Differing items:
+  {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION',
+  -     'freight': 'BLOCKED/REQUIRES_RECONCILIATION',
+  +     'ordinary': 'QUEUED',
+  +     'freight': 'QUEUED',
+        'car': 'BLOCKED/REQUIRES_RECONCILIATION',
+    }
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-False] - assert False
+ +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x7024923373e0>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-True] - assert False
+ +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x702492337a00>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[POWER_FAILURE-True] - assert False
+ +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x702492334580>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_connection_loss_remains_reconcilable_after_higher_state_was_resolved - simulation.operational.OperationalError: Car is not marked STALE
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_obstruction_cannot_be_resolved_until_it_clears - AssertionError: assert 'RESOLVED' == 'ACKNOWLEDGED'
+  
+  - ACKNOWLEDGED
+  + RESOLVED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_false_alarm_is_terminal_and_does_not_escalate - assert not True
+ +  where True = any(<generator object test_p1_false_alarm_is_terminal_and_does_not_escalate.<locals>.<genexpr> at 0x702492871c40>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_repeat_alert_links_all_four_trigger_records - assert False
+ +  where False = all(<generator object test_p1_repeat_alert_links_all_four_trigger_records.<locals>.<genexpr> at 0x702492871460>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_closed_incident_does_not_escalate_after_reload - AssertionError: assert 2 == 1
+ +  where 2 = <built-in method count of list object at 0x7024927c7a80>('ESCALATED')
+ +    where <built-in method count of list object at 0x7024927c7a80> = ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'].count
+ +      where ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'] = Incident(incident_id='b2b30f7f-be04-4bda-849e-9f9853e6b8c2', kind='HELP', elevator_id='E1', status='FALSE_ALARM', severity='HIGH', created_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 330136, tzinfo=datetime.timezone.utc), details='Passenger requested assistance from inside the simulated car', floor=1, acknowledged_by='ADMIN', resolved_by='ADMIN', resolved_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 343922, tzinfo=datetime.timezone.utc), rescue_car_id=None, confirmed=False, escalated=True, acknowledged_at=datetime.datetime(2026, 12, 8, 3, 9, 27, 343922, tzinfo=datetime.timezone.utc), scope='CAR_SPECIFIC', direction='IDLE', trigger_source='PASSENGER_HELP', notification_status='ESCALATED', related_requests=[], history=['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED']).history
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_reconcile_rejected_by_active_fire_preserves_unknown_request - AssertionError: assert 'FAILED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+  
+  - BLOCKED/REQUIRES_RECONCILIATION
+  + FAILED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch - assert False
+ +  where False = all(<generator object test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch.<locals>.scenario.<locals>.<genexpr> at 0x7024926381e0>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_incident_must_not_report_invalid_floor_as_valid_context - assert 31 is None
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_help_confirmation_links_requests_acquired_since_original_press - AssertionError: assert '2cfc8af1-ab52-4870-9c8c-6762fcae889d' in []
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_does_not_acknowledge_open_at_invalid_floor - AssertionError: assert 'OPEN' != 'OPEN'
+ +  where 'OPEN' = Car(elevator_id='E1', current_floor=31, direction='IDLE', door_state='OPEN', availability='IN_SERVICE', connected=True, last_seen_tick=0, stops=[], dwell_remaining=2, medical_run=False, rescue_active=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').door_state
+======================== 22 failed, 20 passed in 6.43s =========================
