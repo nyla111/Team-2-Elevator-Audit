@@ -1,0 +1,134 @@
+
+BUG-2 stops after 25 then 2: [(25, 'CAR'), (2, 'CAR')]
+BUG-2 door-open sequence: [25, 2]
+F.
+BUG-3 no evidence, 60 s later: no_boarding = False
+F
+BUG-3 five empty calls: flagged = 0 alerts = 0
+F
+BUG-3 car call 5 s after arrival: no_boarding = True
+F
+BUG-6 stops: [(10, 'CAR'), (10, 'CAR')] distinct ids: True
+BUG-6 door-open sequence: [10, 10]
+F
+NEW dispatch stops: [(8, 'HALL'), (20, 'CAR'), (12, 'HALL')]
+NEW door-open sequence: [8, 20, 12]
+F.....
+=================================== FAILURES ===================================
+______________________ test_bug2_car_calls_reverse_order _______________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97c3920>
+
+    def test_bug2_car_calls_reverse_order(sim):
+        sim.submit_car_call("E1", 25)
+        sim.submit_car_call("E1", 2)
+        print("\nBUG-2 stops after 25 then 2:", stops(sim))
+        opened = ride(sim, "E1")
+        print("BUG-2 door-open sequence:", opened)
+>       assert opened[:2] == [2, 25], f"car passed floor 2 and came back: {opened}"
+E       AssertionError: car passed floor 2 and came back: [25, 2]
+E       assert [25, 2] == [2, 25]
+E         
+E         At index 0 diff: 25 != 2
+E         Use -v to get more diff
+
+tests/audit_nam/test_mode1_nam.py:43: AssertionError
+_____________________ test_bug3_no_evidence_never_flagged ______________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97c1970>
+
+    def test_bug3_no_evidence_never_flagged(sim):
+        rid = _serve_hall_call(sim)
+        sim.advance(60)
+        st = sim.hall_call_status(rid)
+        print("\nBUG-3 no evidence, 60 s later: no_boarding =", st["no_boarding"])
+>       assert st["no_boarding"] is True
+E       assert False is True
+
+tests/audit_nam/test_mode1_nam.py:66: AssertionError
+_____________________ test_bug3_five_empty_calls_no_alert ______________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97b0320>
+
+    def test_bug3_five_empty_calls_no_alert(sim):
+        for _ in range(5):
+            _serve_hall_call(sim)
+            sim.advance(40)
+        flagged = [r for r in sim.hall_call_status() if r["no_boarding"]]
+        alerts = [i for i in sim.incidents.values() if i.kind == "REPEATED_EMPTY_CALLS"]
+        print("\nBUG-3 five empty calls: flagged =", len(flagged), "alerts =", len(alerts))
+>       assert len(alerts) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/audit_nam/test_mode1_nam.py:76: AssertionError
+_________________ test_bug3_car_call_within_30s_still_flagged __________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97b1f70>
+
+    def test_bug3_car_call_within_30s_still_flagged(sim):
+        """Stub reports boarded=False, but a passenger presses a destination 5 s later."""
+        rid = _serve_hall_call(sim)
+        sim.boarding_evidence(rid, False)
+        sim.advance(5)
+        sim.submit_car_call("E1", 12)
+        sim.advance(40)
+        st = sim.hall_call_status(rid)
+        print("\nBUG-3 car call 5 s after arrival: no_boarding =", st["no_boarding"])
+>       assert st["no_boarding"] is False, "a car call within 30 s is boarding evidence (FR-1.21)"
+E       AssertionError: a car call within 30 s is boarding evidence (FR-1.21)
+E       assert True is False
+
+tests/audit_nam/test_mode1_nam.py:88: AssertionError
+________________________ test_bug6_duplicate_car_calls _________________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97b2ff0>
+
+    def test_bug6_duplicate_car_calls(sim):
+        a = sim.submit_car_call("E1", 10)
+        b = sim.submit_car_call("E1", 10)
+        print("\nBUG-6 stops:", stops(sim), "distinct ids:", a["request_id"] != b["request_id"])
+        opened = ride(sim, "E1")
+        print("BUG-6 door-open sequence:", opened)
+>       assert opened.count(10) == 1
+E       assert 2 == 1
+E        +  where 2 = <built-in method count of list object at 0x73b6a9828080>(10)
+E        +    where <built-in method count of list object at 0x73b6a9828080> = [10, 10].count
+
+tests/audit_nam/test_mode1_nam.py:99: AssertionError
+__________________ test_dispatch_second_on_the_way_hall_call ___________________
+
+sim = <simulation.operational.OperationalSimulator object at 0x73b6a97af440>
+
+    def test_dispatch_second_on_the_way_hall_call(sim):
+        """FR-1.4: only the first leg is checked for on-the-way pickup."""
+        for eid in ("E2", "E3", "E4"):
+            sim.isolate(eid, "MAINTENANCE")
+        sim.submit_car_call("E1", 20)
+        sim.submit_hall_call(origin_floor=8, direction="UP")
+        sim.submit_hall_call(origin_floor=12, direction="UP")
+        print("\nNEW dispatch stops:", stops(sim))
+        opened = ride(sim, "E1")
+        print("NEW door-open sequence:", opened)
+>       assert opened[:3] == [8, 12, 20]
+E       assert [8, 20, 12] == [8, 12, 20]
+E         
+E         At index 1 diff: 20 != 12
+E         Use -v to get more diff
+
+tests/audit_nam/test_mode1_nam.py:114: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/audit_nam/test_mode1_nam.py::test_bug2_control_same_order
+PASSED tests/audit_nam/test_mode1_nam.py::test_hall_call_duplicate_merged
+PASSED tests/audit_nam/test_mode1_nam.py::test_tie_break_lower_id
+PASSED tests/audit_nam/test_mode1_nam.py::test_dispatch_excludes_maintenance
+PASSED tests/audit_nam/test_mode1_nam.py::test_freight_never_b1
+PASSED tests/audit_nam/test_mode1_nam.py::test_reassignment_keeps_acceptance_time
+FAILED tests/audit_nam/test_mode1_nam.py::test_bug2_car_calls_reverse_order
+FAILED tests/audit_nam/test_mode1_nam.py::test_bug3_no_evidence_never_flagged
+FAILED tests/audit_nam/test_mode1_nam.py::test_bug3_five_empty_calls_no_alert
+FAILED tests/audit_nam/test_mode1_nam.py::test_bug3_car_call_within_30s_still_flagged
+FAILED tests/audit_nam/test_mode1_nam.py::test_bug6_duplicate_car_calls - ass...
+FAILED tests/audit_nam/test_mode1_nam.py::test_dispatch_second_on_the_way_hall_call
+6 failed, 6 passed in 0.13s
