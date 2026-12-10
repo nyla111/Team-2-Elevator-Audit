@@ -1,0 +1,20 @@
+# Run 2026-12-10, commit f1dcb61 base, Python 3.13.18, PostgreSQL 16, Linux
+## audit/nfr_load_probe.py
+residents: 600 credentials: 3000
+credential ISSUE latency: n=3000 mean=3.0 ms p95=4.2 ms max=29.6 ms over_1s=0
+hall calls: 60 cab destinations allowed: 64
+active_requests: 124 backlog_exceeded: True backlog_count: 24
+hall call latency: n=60 mean=0.4 ms p95=0.8 ms max=1.1 ms over_1s=0
+cab swipe/destination latency: n=125 mean=1.5 ms p95=2.3 ms max=3.2 ms over_1s=0
+fleet status latency under load: n=300 mean=0.3 ms p95=0.5 ms max=2.5 ms over_1s=0
+cars that moved (first tick): {'E3': 0, 'E4': 0, 'E5': 0, 'E1': 3, 'E2': 3} fleet_count: 5
+after 300 s: active_requests: 0 completed hall: 60 / 60 completed car calls: 64
+after +1200 s: active_requests: 0 hall statuses: {'COMPLETED': 60}
+incidents in memory: 3 in DB: 3 missing: []
+audit rows: 3023 security alerts: 0 heartbeats: 152 trips: 122
+audit verify: 200 {"outcome":"ALLOWED","allowed":true,"reason_code":null,"message":"Audit chain integrity check completed.","session_token":null,"credential_id":"ADMIN-CARD-0001","alert_triggered":false,"details":{"pas
+## audit/avl_dat_probe.py
+AVL-1 6 h outage in the middle: availability=99.1671% meets_target=False (expected about 99.17%, False)
+AVL-1 SREMS down for the last 6 h of the window: availability=100.0% meets_target=True (expected about 99.17%, False)
+DAT-2 delete newest audit record as srems_user: DELETE 1 rows before: 3024 after: 3023
+integrity check after the delete: IntegrityCheckResult(passed=True, total_records_inspected=3023, mismatch_index=None, reason=None)
