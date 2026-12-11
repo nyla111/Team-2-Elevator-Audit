@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/Team-2-Elevator-Audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/d/Team-2-Elevator-Audit
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_performance_and_availability.py::test_perf5_backlog_exposed_without_discarding_requests 
+[PERF-5] hall_calls_db=90 car_calls_db=15 active_requests=105 backlog_limit=100 backlog_exceeded=True backlog_count=5
+PASSED [100%]
+
+============================== 1 passed in 1.23s ===============================
+ELAPSED=13.42 sec

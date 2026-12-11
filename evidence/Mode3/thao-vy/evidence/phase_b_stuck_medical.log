@@ -1,0 +1,297 @@
+Audit DB verified: srems_audit_thao_vy|127.0.0.1|55432|srems_audit_thao_vy
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /mnt/d/Team-2-Elevator-Audit/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/d/Team-2-Elevator-Audit
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api stuck-medical observations: {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1}; stayed isolated after stuck resolution; eligible after both resolved
+FAILED
+
+=================================== FAILURES ===================================
+______________ test_p0_stuck_medical_off_floor_through_admin_api _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702c96490180>
+
+    def test_p0_stuck_medical_off_floor_through_admin_api(monkeypatch: pytest.MonkeyPatch) -> None:
+        """EMR-3.14/Figure 10: accept MEDICAL but prohibit the responder run when stuck."""
+        monkeypatch.setattr(operational_simulator, "_auto_advance", False)
+    
+        async def scenario() -> None:
+            async with api_test_session() as client:
+                admin = bearer(await login_dashboard(client, "ADMIN-CARD-0001"))
+                operational_simulator.cars["E1"].current_floor = 8
+                help_press = await client.post(
+                    "/api/v1/operational/emergency/trigger", json_body={"elevator_id": "E1", "option": "HELP"}
+                )
+                assert help_press.status_code == 201, help_press.text
+                stuck_id = help_press.json()["incident"]["incident_id"]
+                confirmed = await client.post(
+                    "/api/v1/operational/incidents/confirm-stuck", headers=admin,
+                    json_body={"incident_id": stuck_id},
+                )
+                assert confirmed.status_code == 200, confirmed.text
+                assert confirmed.json()["incident"]["kind"] == "STUCK_CAR"
+                medical = await client.post(
+                    "/api/v1/operational/emergency/trigger", json_body={"elevator_id": "E1", "option": "MEDICAL"}
+                )
+                assert medical.status_code == 201, medical.text
+                _assert_stuck_medical_response(operational_simulator, stuck_id, medical.json()["incident"]["incident_id"])
+    
+>       asyncio.run(scenario())
+
+tests/audit_thao_vy/test_phase_b_emergency.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:92: in scenario
+    _assert_stuck_medical_response(operational_simulator, stuck_id, medical.json()["incident"]["incident_id"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+sim = <simulation.operational.OperationalSimulator object at 0x702c96a8d6a0>
+stuck_id = '5cdba04a-9ad7-483f-9b7b-d5879409678f'
+medical_id = '5fb29c9e-2cce-4a15-a0f4-f73f4795a7ac'
+
+    def _assert_stuck_medical_response(sim: OperationalSimulator, stuck_id: str, medical_id: str) -> None:
+        car = sim.cars["E1"]
+        assert car.current_floor == 8 and car.door_state == "CLOSED"
+        now = {
+            "medical_run": car.medical_run,
+            "medical_stops": [stop.floor for stop in car.stops if stop.kind == "MEDICAL"],
+            "medical_acks": [
+                record["status"] for record in sim.commands
+                if record["command_type"] == "MEDICAL_RUN" and medical_id in record["detail"]
+            ],
+        }
+        trajectory = []
+        for _ in range(7):
+            sim.advance(1)
+            trajectory.append((car.current_floor, car.door_state))
+        actual = {
+            **now,
+            "trajectory": trajectory,
+            "executed_trips": [
+                (trip["origin_floor"], trip["destination_floor"])
+                for trip in sim.trips if trip["elevator_id"] == "E1"
+            ],
+            "arrivals": sum(event["event_type"] == "MEDICAL_ARRIVAL" for event in sim.events),
+        }
+        assert sim.incidents[stuck_id].status == "OPEN"
+        assert sim.incidents[medical_id].status == "OPEN"
+        assert not sim._eligible(car)
+        # Recovery is checked separately from the forbidden trip, including each open incident.
+        with pytest.raises(OperationalError):
+            sim.isolate("E1", "IN_SERVICE")
+        sim.incident_action(stuck_id, "ACKNOWLEDGE", actor="TECH")
+        sim.incident_action(stuck_id, "RESOLVE", actor="TECH", technician_confirmation=True)
+        assert not sim._eligible(car)
+        sim.incident_action(medical_id, "ACKNOWLEDGE", actor="ADMIN")
+        sim.incident_action(medical_id, "RESOLVE", actor="ADMIN", technician_confirmation=True)
+        assert sim._eligible(car)
+        print(f"stuck-medical observations: {actual}; stayed isolated after stuck resolution; eligible after both resolved")
+>       assert actual == {
+            "medical_run": False,
+            "medical_stops": [],
+            "medical_acks": [],
+            "trajectory": [(8, "CLOSED")] * 7,
+            "executed_trips": [],
+            "arrivals": 0,
+        }
+E       AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+E         
+E         Differing items:
+E         {'medical_run': True} != {'medical_run': False}
+E         {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+E         {'arrivals': 1} != {'arrivals': 0}
+E         {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+E         {'medical_stops': [1]} != {'medical_stops': []}
+E         {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E         -     'medical_run': False,
+E         ?                    ^^^^
+E         +     'medical_run': True,
+E         ?                    ^^^
+E         -     'medical_stops': [],
+E         ?                       --
+E         +     'medical_stops': [
+E         +         1,
+E         +     ],
+E         -     'medical_acks': [],
+E         ?                      --
+E         +     'medical_acks': [
+E         +         'ACKNOWLEDGED',
+E         +     ],
+E               'trajectory': [
+E                   (
+E         -             8,
+E         ?             ^
+E         +             7,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             6,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             5,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             4,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             3,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             2,
+E         ?             ^
+E                       'CLOSED',
+E                   ),
+E                   (
+E         -             8,
+E         ?             ^
+E         +             1,
+E         ?             ^
+E         -             'CLOSED',
+E         ?              -- ^ ^
+E         +             'OPEN',
+E         ?               ^ ^
+E                   ),
+E               ],
+E         -     'executed_trips': [],
+E         ?                        --
+E         +     'executed_trips': [
+E         +         (
+E         +             8,
+E         +             1,
+E         +         ),
+E         +     ],
+E         -     'arrivals': 0,
+E         ?                 ^
+E         +     'arrivals': 1,
+E         ?                 ^
+E           }
+
+tests/audit_thao_vy/test_phase_b_emergency.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api - AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+  
+  Differing items:
+  {'medical_run': True} != {'medical_run': False}
+  {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+  {'arrivals': 1} != {'arrivals': 0}
+  {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+  {'medical_stops': [1]} != {'medical_stops': []}
+  {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'medical_run': False,
+  ?                    ^^^^
+  +     'medical_run': True,
+  ?                    ^^^
+  -     'medical_stops': [],
+  ?                       --
+  +     'medical_stops': [
+  +         1,
+  +     ],
+  -     'medical_acks': [],
+  ?                      --
+  +     'medical_acks': [
+  +         'ACKNOWLEDGED',
+  +     ],
+        'trajectory': [
+            (
+  -             8,
+  ?             ^
+  +             7,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             6,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             5,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             4,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             3,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             2,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             1,
+  ?             ^
+  -             'CLOSED',
+  ?              -- ^ ^
+  +             'OPEN',
+  ?               ^ ^
+            ),
+        ],
+  -     'executed_trips': [],
+  ?                        --
+  +     'executed_trips': [
+  +         (
+  +             8,
+  +             1,
+  +         ),
+  +     ],
+  -     'arrivals': 0,
+  ?                 ^
+  +     'arrivals': 1,
+  ?                 ^
+    }
+============================== 1 failed in 4.26s ===============================

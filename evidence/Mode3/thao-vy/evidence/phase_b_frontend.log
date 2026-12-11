@@ -1,0 +1,56 @@
+v24.14.1
+✔ App.tsx contains no unauthenticated car-calls fallback or fake swipe success (11.4783ms)
+✔ swipeCabCard propagates ACS denial instead of returning fake success (50.1912ms)
+✔ requestCabDestination does not fall back to /api/v1/operational/car-calls on denial or 503 (1.4764ms)
+✔ requestCabDestination returns allowed result on authorized destination (0.7922ms)
+✔ App.tsx polls fleet/summary and Security alerts under 1s (PERF-3) (2.0386ms)
+✔ App.tsx renders backlog exceeded alert banner (PERF-5) (0.4689ms)
+✔ api.ts supports PATCH in authorizedApi for alert acknowledgement/resolution (0.4471ms)
+✔ App.tsx Analytics displays queue/backlog and all Mode 5 SRS endpoints + export (0.6447ms)
+✔ App.tsx wires MNT-4.2/4.3/4.5, SEC-2.14 search, and FR-1.13 E5 service run (0.7161ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 391.561
+error TS18003: No inputs were found in config file '//wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/tsconfig.app.json'. Specified 'include' paths were '["src"]' and 'exclude' paths were '[]'.
+error TS18003: No inputs were found in config file '//wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/tsconfig.node.json'. Specified 'include' paths were '["vite.config.ts"]' and 'exclude' paths were '[]'.
+[31mfailed to load config from \\wsl.localhost\Ubuntu\tmp\elevator-phase-b\frontend\vite.config.js[39m
+[31merror during build:
+Error: Build failed with 1 error:
+
+[plugin externalize-deps]
+Error: Failed to resolve entry for package "vite". The package may have incorrect main/module/exports specified in its package.json.
+    at packageEntryFailure (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:29550:30)
+    at resolvePackageEntry (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:29547:2)
+    at tryNodeResolve (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:29446:70)
+    at nodeResolveWithVite (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:29706:9)
+    at PluginContextImpl.handler (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:38066:19)
+    at plugin (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/bindingify-input-options-BjFSnI07.mjs:1678:30)
+    at file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/bindingify-input-options-BjFSnI07.mjs:2146:21
+    at plugin.<computed> (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/bindingify-input-options-BjFSnI07.mjs:2343:18)
+    at aggregateBindingErrorsIntoJsError (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:50:18)
+    at unwrapBindingResult (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/error-CLo6EJKG.mjs:20:128)
+    at #build (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/rolldown/dist/shared/rolldown-AohEFLrh.mjs:146:34)
+    at async bundleConfigFile (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:38122:12)
+    at async bundleAndLoadConfigFile (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:38018:18)
+    at async loadConfigFromFile (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:37979:42)
+    at async resolveConfig (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:37580:22)
+    at async createBuilder (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/chunks/node.js:35183:17)
+    at async CAC.<anonymous> (file://wsl.localhost/Ubuntu/tmp/elevator-phase-b/frontend/node_modules/vite/dist/node/cli.js:778:19) {
+  errors: [Getter/Setter]
+}[39m
+/bin/bash: line 3: /tmp/elevator-phase-b/build-frontend: No such file or directory
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip:  0.29 kB
+dist/assets/index-CH6czyLr.css   14.46 kB │ gzip:  3.67 kB
+dist/assets/index-DKkApqqj.js   285.62 kB │ gzip: 84.55 kB
+
+[32m✓ built in 409ms[39m

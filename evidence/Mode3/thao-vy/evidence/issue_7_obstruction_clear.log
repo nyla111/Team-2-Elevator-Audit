@@ -1,0 +1,47 @@
+Issue #7 targeted simulator regression
+Audit HEAD before adding this case: b1f5aa9649d8e9e054f414dbd2a3270d0f0104f4
+Database access disabled. The repository conftest was excluded to skip DB teardown.
+Command: PYTHONPATH=. DATABASE_URL=disabled PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 timeout 20s .venv/bin/python -m pytest --noconftest -p no:cacheprovider -q -s tests/audit_thao_vy/test_issue_7_obstruction_clear.py
+After 3 s: floor=4, direction=UP, door=CLOSED
+Obstruction active=True: floor=4, door=OBSTRUCTED
+Obstruction active=False: floor=4, door=OPEN
+After 2 more s: floor=6, direction=UP, door=OPEN
+F
+=================================== FAILURES ===================================
+____ test_issue_7_e1_does_not_move_with_door_open_after_obstruction_clears _____
+
+    def test_issue_7_e1_does_not_move_with_door_open_after_obstruction_clears() -> None:
+        sim = OperationalSimulator(auto_advance=False, load_from_db=False)
+        car = sim.cars["E1"]
+        assert car.current_floor == 1 and car.door_state == "CLOSED"
+    
+        sim.submit_car_call("E1", 20)
+        sim.advance(3)
+        assert car.direction == "UP"
+        assert 1 < car.current_floor < 20
+        print(f"After 3 s: floor={car.current_floor}, direction={car.direction}, door={car.door_state}")
+    
+        for active in (True, False):
+            try:
+                sim.door_obstruction("E1", active)
+            except OperationalError:
+                print(f"Obstruction active={active}: event rejected")
+            else:
+                print(f"Obstruction active={active}: floor={car.current_floor}, door={car.door_state}")
+    
+        floor_after_clear = car.current_floor
+        sim.advance(2)
+        print(f"After 2 more s: floor={car.current_floor}, direction={car.direction}, door={car.door_state}")
+>       assert car.current_floor == floor_after_clear or car.door_state != "OPEN", (
+            f"E1 moved from floor {floor_after_clear} to {car.current_floor} with the door OPEN"
+        )
+E       AssertionError: E1 moved from floor 4 to 6 with the door OPEN
+E       assert (6 == 4 or 'OPEN' != 'OPEN')
+E        +  where 6 = Car(elevator_id='E1', current_floor=6, direction='UP', door_state='OPEN', availability='IN_SERVICE', connected=True, l...ive=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').current_floor
+E        +  and   'OPEN' = Car(elevator_id='E1', current_floor=6, direction='UP', door_state='OPEN', availability='IN_SERVICE', connected=True, l...ive=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').door_state
+
+tests/audit_thao_vy/test_issue_7_obstruction_clear.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_issue_7_obstruction_clear.py::test_issue_7_e1_does_not_move_with_door_open_after_obstruction_clears
+1 failed in 2.52s
+pytest exit: 1

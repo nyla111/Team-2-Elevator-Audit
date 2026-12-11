@@ -1,0 +1,17 @@
+{
+  "alertLatencyUpperBoundMs": 211,
+  "alertContext": {
+    "car": "E1",
+    "floor": 1,
+    "direction": "IDLE"
+  },
+  "cabinView": {
+    "messageFromApi": "Medical assistance requested (stub)",
+    "viewRendersMessage": false
+  },
+  "medicalIncidentButtons": [
+    "Acknowledge",
+    "Resolve (after checks)",
+    "Send empty rescue car (confirm)"
+  ]
+}

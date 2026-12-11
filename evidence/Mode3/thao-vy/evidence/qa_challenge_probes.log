@@ -1,0 +1,19 @@
+# python audit/thao-vy/evidence/qa_challenge_probes.py (PYTHONPATH=., DATABASE_URL=disabled), commit 1f600f8
+#7-realistic: during obstruction (3, 'CLOSED') | after clear (3, 'OPEN') | next 3 s [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+D04 normal_open: after OPEN OPEN | after 2 s CLOSED | obstruction_started 0 | CLOSE cmds []
+D05 periodic re-report every 5 s for 60 s: warnings = 0
+D03: during FIRE QUEUED | after resolve ASSIGNED E1 | no reconciliation step was required
+D07a: E1 availability EMERGENCY_UNAVAILABLE connected False | comm incident OPEN
+   reconcile -> rejected: Car is not marked STALE
+   resolve comm incident -> rejected: Recovery checks not satisfied
+   isolate IN_SERVICE -> rejected: Recovery checks failed: stale, fault, door or movement state
+   workaround (re-inject comm loss, reconcile) -> OK, availability IN_SERVICE
+D07b: before ('STALE', False, 'BLOCKED/REQUIRES_RECONCILIATION') | rejected: Unresolved incident prevents return to service | after ('STALE', True, 'FAILED')
+D08 close via FALSE_ALARM: escalation events = 1 status FALSE_ALARM
+D08 close via RESOLVE: escalation events = 0 status RESOLVED
+D02 stuck@8 then MEDICAL: medical_run cmd ['ACKNOWLEDGED'] traj [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN'), (1, 'OPEN')]
+D06 obstruction RESOLVE from OPEN (no ack) while active: RESOLVED | door OBSTRUCTED
+D12: hall assigned E1 after HELP: E1 | after stuck: ASSIGNED E2 | incident related_requests []
+# D08 record check
+after close: FALSE_ALARM RESOLVED ['OPEN', 'ACKNOWLEDGED', 'FALSE_ALARM']
+after 61 s: FALSE_ALARM ESCALATED ['OPEN', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'] INCIDENT_ESCALATION

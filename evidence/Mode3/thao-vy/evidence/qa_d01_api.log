@@ -1,0 +1,8 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: assert 'OPEN' != 'OPEN'
+     +  where 'OPEN' = Car(elevator_id='E1', current_floor=31, direction='IDLE', door_state='OPEN', availability='IN_SERVICE', connected=True...ive=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').door_state
+<repo>/tests/audit_thao_vy/test_emergency_door_regressions.py:39: AssertionError: assert 'OPEN' != 'OPEN'
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_api_does_not_acknowledge_open_at_invalid_floor
+1 failed in 6.18s
