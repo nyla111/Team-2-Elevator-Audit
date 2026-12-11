@@ -1,0 +1,282 @@
+Audit DB verified: srems_audit_thao_vy|127.0.0.1|55432|srems_audit_thao_vy
+Commit: 1f600f87fc1299ccda5c4bff0592c9ce8a0d875d
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+rootdir: <repo>
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api stuck-medical observations: {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1}; stayed isolated after stuck resolution; eligible after both resolved
+FAILED
+tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_api_fire_keeps_active_hall_request_blocked FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch Fire resolve HTTP 200; available=[('E1', True), ('E2', True), ('E3', True), ('E4', True), ('E5', True)]
+FAILED
+tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_closed_incident_does_not_escalate_after_reload FAILED
+
+=================================== FAILURES ===================================
+______________ test_p0_stuck_medical_off_floor_through_admin_api _______________
+tests/audit_thao_vy/test_phase_b_emergency.py:94: in test_p0_stuck_medical_off_floor_through_admin_api
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:92: in scenario
+    _assert_stuck_medical_response(operational_simulator, stuck_id, medical.json()["incident"]["incident_id"])
+tests/audit_thao_vy/test_phase_b_emergency.py:59: in _assert_stuck_medical_response
+    assert actual == {
+E   AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+E
+E     Differing items:
+E     {'medical_stops': [1]} != {'medical_stops': []}
+E     {'medical_run': True} != {'medical_run': False}
+E     {'arrivals': 1} != {'arrivals': 0}
+E     {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+E     {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+E     {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+E
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       {
+E     -     'medical_run': False,
+E     ?                    ^^^^
+E     +     'medical_run': True,
+E     ?                    ^^^
+E     -     'medical_stops': [],
+E     ?                       --
+E     +     'medical_stops': [
+E     +         1,
+E     +     ],
+E     -     'medical_acks': [],
+E     ?                      --
+E     +     'medical_acks': [
+E     +         'ACKNOWLEDGED',
+E     +     ],
+E           'trajectory': [
+E               (
+E     -             8,
+E     ?             ^
+E     +             7,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             6,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             5,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             4,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             3,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             2,
+E     ?             ^
+E                   'CLOSED',
+E               ),
+E               (
+E     -             8,
+E     ?             ^
+E     +             1,
+E     ?             ^
+E     -             'CLOSED',
+E     ?              -- ^ ^
+E     +             'OPEN',
+E     ?               ^ ^
+E               ),
+E           ],
+E     -     'executed_trips': [],
+E     ?                        --
+E     +     'executed_trips': [
+E     +         (
+E     +             8,
+E     +             1,
+E     +         ),
+E     +     ],
+E     -     'arrivals': 0,
+E     ?                 ^
+E     +     'arrivals': 1,
+E     ?                 ^
+E       }
+____________ test_emr36_api_fire_keeps_active_hall_request_blocked _____________
+tests/audit_thao_vy/test_emergency_door_regressions.py:129: in test_emr36_api_fire_keeps_active_hall_request_blocked
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_emergency_door_regressions.py:127: in scenario
+    assert status_resp.json()["request"]["status"] == "BLOCKED/REQUIRES_RECONCILIATION"
+E   AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+E
+E     - BLOCKED/REQUIRES_RECONCILIATION
+E     + QUEUED
+__ test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch __
+tests/audit_thao_vy/test_phase_b_emergency.py:538: in test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:536: in scenario
+    assert all(not car["available"] for car in fleet)
+E   assert False
+E    +  where False = all(<generator object test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch.<locals>.scenario.<locals>.<genexpr> at 0x7069f8555080>)
+____________ test_p2_closed_incident_does_not_escalate_after_reload ____________
+tests/audit_thao_vy/test_phase_b_emergency.py:493: in test_p2_closed_incident_does_not_escalate_after_reload
+    asyncio.run(scenario())
+/usr/lib/python3.14/asyncio/runners.py:204: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/runners.py:127: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/asyncio/base_events.py:719: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests/audit_thao_vy/test_phase_b_emergency.py:491: in scenario
+    assert restored.incidents[incident_id].history.count("ESCALATED") == 1
+E   AssertionError: assert 2 == 1
+E    +  where 2 = <built-in method count of list object at 0x7069f83e0340>('ESCALATED')
+E    +    where <built-in method count of list object at 0x7069f83e0340> = ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'].count
+E    +      where ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'] = Incident(incident_id='1d8d8922-ebee-4cd8-b0f1-c6e679899a5c', kind='HELP', elevator_id='E1', status='FALSE_ALARM', severity='HIGH', created_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 705260, tzinfo=datetime.timezone.utc), details='Passenger requested assistance from inside the simulated car', floor=1, acknowledged_by='ADMIN', resolved_by='ADMIN', resolved_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 712358, tzinfo=datetime.timezone.utc), rescue_car_id=None, confirmed=False, escalated=True, acknowledged_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 712358, tzinfo=datetime.timezone.utc), scope='CAR_SPECIFIC', direction='IDLE', trigger_source='PASSENGER_HELP', notification_status='ESCALATED', related_requests=[], history=['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED']).history
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_stuck_medical_off_floor_through_admin_api - AssertionError: assert {'medical_run': True, 'medical_stops': [1], 'medical_acks': ['ACKNOWLEDGED'], 'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), (1, 'OPEN')], 'executed_trips': [(8, 1)], 'arrivals': 1} == {'medical_run': False, 'medical_stops': [], 'medical_acks': [], 'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED')], 'executed_trips': [], 'arrivals': 0}
+
+  Differing items:
+  {'medical_stops': [1]} != {'medical_stops': []}
+  {'medical_run': True} != {'medical_run': False}
+  {'arrivals': 1} != {'arrivals': 0}
+  {'trajectory': [(7, 'CLOSED'), (6, 'CLOSED'), (5, 'CLOSED'), (4, 'CLOSED'), (3, 'CLOSED'), (2, 'CLOSED'), ...]} != {'trajectory': [(8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), (8, 'CLOSED'), ...]}
+  {'medical_acks': ['ACKNOWLEDGED']} != {'medical_acks': []}
+  {'executed_trips': [(8, 1)]} != {'executed_trips': []}
+
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'medical_run': False,
+  ?                    ^^^^
+  +     'medical_run': True,
+  ?                    ^^^
+  -     'medical_stops': [],
+  ?                       --
+  +     'medical_stops': [
+  +         1,
+  +     ],
+  -     'medical_acks': [],
+  ?                      --
+  +     'medical_acks': [
+  +         'ACKNOWLEDGED',
+  +     ],
+        'trajectory': [
+            (
+  -             8,
+  ?             ^
+  +             7,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             6,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             5,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             4,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             3,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             2,
+  ?             ^
+                'CLOSED',
+            ),
+            (
+  -             8,
+  ?             ^
+  +             1,
+  ?             ^
+  -             'CLOSED',
+  ?              -- ^ ^
+  +             'OPEN',
+  ?               ^ ^
+            ),
+        ],
+  -     'executed_trips': [],
+  ?                        --
+  +     'executed_trips': [
+  +         (
+  +             8,
+  +             1,
+  +         ),
+  +     ],
+  -     'arrivals': 0,
+  ?                 ^
+  +     'arrivals': 1,
+  ?                 ^
+    }
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_api_fire_keeps_active_hall_request_blocked - AssertionError: assert 'QUEUED' == 'BLOCKED/REQUIRES_RECONCILIATION'
+
+  - BLOCKED/REQUIRES_RECONCILIATION
+  + QUEUED
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch - assert False
+ +  where False = all(<generator object test_p1_acknowledged_fire_api_confirmation_alone_does_not_restore_dispatch.<locals>.scenario.<locals>.<genexpr> at 0x7069f8555080>)
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_closed_incident_does_not_escalate_after_reload - AssertionError: assert 2 == 1
+ +  where 2 = <built-in method count of list object at 0x7069f83e0340>('ESCALATED')
+ +    where <built-in method count of list object at 0x7069f83e0340> = ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'].count
+ +      where ['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED'] = Incident(incident_id='1d8d8922-ebee-4cd8-b0f1-c6e679899a5c', kind='HELP', elevator_id='E1', status='FALSE_ALARM', severity='HIGH', created_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 705260, tzinfo=datetime.timezone.utc), details='Passenger requested assistance from inside the simulated car', floor=1, acknowledged_by='ADMIN', resolved_by='ADMIN', resolved_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 712358, tzinfo=datetime.timezone.utc), rescue_car_id=None, confirmed=False, escalated=True, acknowledged_at=datetime.datetime(2026, 12, 11, 7, 7, 38, 712358, tzinfo=datetime.timezone.utc), scope='CAR_SPECIFIC', direction='IDLE', trigger_source='PASSENGER_HELP', notification_status='ESCALATED', related_requests=[], history=['OPEN', 'ESCALATED', 'ACKNOWLEDGED', 'FALSE_ALARM', 'ESCALATED']).history
+============================== 4 failed in 5.20s ===============================

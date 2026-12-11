@@ -1,0 +1,133 @@
+FF.F.FFFFFFFFF.FFFFFFF..FFF                                              [100%]
+=================================== FAILURES ===================================
+E   AssertionError: E1 moved from floor 4 to 6 with the door OPEN
+    assert (6 == 4 or 'OPEN' != 'OPEN')
+     +  where 6 = Car(elevator_id='E1', current_floor=6, direction='UP', door_state='OPEN', availability='IN_SERVICE', connected=True, l...ive=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').current_floor
+     +  and   'OPEN' = Car(elevator_id='E1', current_floor=6, direction='UP', door_state='OPEN', availability='IN_SERVICE', connected=True, l...ive=False, rescue_wait_remaining=0, active_fault=None, obstruction_started=None, obstruction_alerted=False, message='').door_state
+----------------------------- Captured stdout call -----------------------------
+After 3 s: floor=4, direction=UP, door=CLOSED
+Obstruction active=True: floor=4, door=OBSTRUCTED
+Obstruction active=False: floor=4, door=OPEN
+After 2 more s: floor=6, direction=UP, door=OPEN
+<repo>/tests/audit_thao_vy/test_issue_7_obstruction_clear.py:28: AssertionError: E1 moved from floor 4 to 6 with the door OPEN
+E   AssertionError: assert 'OPEN' == 'CLOSED'
+
+      - CLOSED
+      + OPEN
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:161: AssertionError: assert 'OPEN' == 'CLOSED'
+E   Failed: DID NOT RAISE OperationalError
+<repo>/tests/audit_thao_vy/test_emergency_door_regressions.py:23: Failed: DID NOT RAISE OperationalError
+E   AssertionError: assert True is False
+     +  where True = Car(elevator_id='E1', current_floor=1, direction='IDLE', door_state='CLOSED', availability='EMERGENCY_UNAVAILABLE', co... active_fault=None, obstruction_started=None, obstruction_alerted=False, message='Medical assistance requested (stub)').medical_run
+<repo>/tests/audit_thao_vy/test_emergency_door_regressions.py:64: AssertionError: assert True is False
+E   AssertionError: assert {'ordinary': ...CONCILIATION'} == {'ordinary': ...CONCILIATION'}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+      {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+      Use -v to get more diff
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:187: AssertionError: assert {'ordinary': ...CONCILIATION'} == {'ordinary': ...CONCILIATION'}
+E   AssertionError: assert {'ordinary': ...CONCILIATION'} == {'ordinary': ...CONCILIATION'}
+
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'ordinary': 'QUEUED'} != {'ordinary': 'BLOCKED/REQUIRES_RECONCILIATION'}
+      {'freight': 'QUEUED'} != {'freight': 'BLOCKED/REQUIRES_RECONCILIATION'}
+      Use -v to get more diff
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:187: AssertionError: assert {'ordinary': ...CONCILIATION'} == {'ordinary': ...CONCILIATION'}
+E   AssertionError: assert 'QUEUED' == 'BLOCKED/REQU...ECONCILIATION'
+
+      - BLOCKED/REQUIRES_RECONCILIATION
+      + QUEUED
+<repo>/tests/audit_thao_vy/test_emergency_door_regressions.py:105: AssertionError: assert 'QUEUED' == 'BLOCKED/REQU...ECONCILIATION'
+E   AssertionError: assert 'OPEN' == 'OBSTRUCTED'
+
+      - OBSTRUCTED
+      + OPEN
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:129: AssertionError: assert 'OPEN' == 'OBSTRUCTED'
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+
+      - OBSTRUCTED
+      + CLOSED
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:129: AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+
+      - OBSTRUCTED
+      + CLOSED
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:129: AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E   AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+
+      - OBSTRUCTED
+      + CLOSED
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:129: AssertionError: assert 'CLOSED' == 'OBSTRUCTED'
+E   assert False
+     +  where False = any(<generator object test_p0_repeated_active_observation_does_not_reset_obstruction_timer.<locals>.<genexpr> at 0x7dac03682c20>)
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:138: assert False
+E   assert False
+     +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x7dac03691fc0>)
+----------------------------- Captured stdout call -----------------------------
+FIRE, acknowledged=False: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:206: assert False
+E   assert False
+     +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x7dac03692b20>)
+----------------------------- Captured stdout call -----------------------------
+FIRE, acknowledged=True: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:206: assert False
+E   assert False
+     +  where False = all(<generator object test_p0_building_recovery_requires_mode_specific_evidence.<locals>.<genexpr> at 0x7dac03693680>)
+----------------------------- Captured stdout call -----------------------------
+POWER_FAILURE, acknowledged=True: RESOLVED, eligible=['E1', 'E2', 'E3', 'E4', 'E5']
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:206: assert False
+E   AssertionError: assert 'RESOLVED' == 'ACKNOWLEDGED'
+
+      - ACKNOWLEDGED
+      + RESOLVED
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:283: AssertionError: assert 'RESOLVED' == 'ACKNOWLEDGED'
+E   simulation.operational.OperationalError: Car is not marked STALE
+<repo>/simulation/operational.py:1250: simulation.operational.OperationalError: Car is not marked STALE
+E   AssertionError: assert 'FAILED' == 'BLOCKED/REQU...ECONCILIATION'
+
+      - BLOCKED/REQUIRES_RECONCILIATION
+      + FAILED
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:509: AssertionError: assert 'FAILED' == 'BLOCKED/REQU...ECONCILIATION'
+E   assert not True
+     +  where True = any(<generator object test_p1_false_alarm_is_terminal_and_does_not_escalate.<locals>.<genexpr> at 0x7dac036c9460>)
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:292: assert not True
+E   assert False
+     +  where False = all(<generator object test_p1_repeat_alert_links_all_four_trigger_records.<locals>.<genexpr> at 0x7dac036c9b60>)
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:342: assert False
+E   assert 31 is None
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:567: assert 31 is None
+E   AssertionError: assert '35ce711b-8758-44f7-a9b9-f8d04ae86888' in []
+<repo>/tests/audit_thao_vy/test_phase_b_emergency.py:578: AssertionError: assert '35ce711b-8758-44f7-a9b9-f8d04ae86888' in []
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_normal_open_requires_served_current_floor[E1-8-True]
+PASSED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_allows_open_at_valid_current_floor
+PASSED tests/audit_thao_vy/test_phase_b_emergency.py::test_obstruction_clear_and_retrigger_warns_for_new_episode
+PASSED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_unresolved_incident_records_security_renotification[False]
+PASSED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_unresolved_incident_records_security_renotification[True]
+FAILED tests/audit_thao_vy/test_issue_7_obstruction_clear.py::test_issue_7_e1_does_not_move_with_door_open_after_obstruction_clears
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_normal_open_requires_served_current_floor[E5--1-False]
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_fr116_rejects_door_open_at_invalid_floor
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr314_stuck_car_does_not_start_medical_responder_run
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[FIRE]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_emergency_keeps_active_work_blocked_and_stops_dispatch[POWER_FAILURE]
+FAILED tests/audit_thao_vy/test_emergency_door_regressions.py::test_emr36_fire_blocks_active_hall_request_for_reconciliation
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_open]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[normal_dwell]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_expiry]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_obstruction_state_survives_door_and_rescue_paths[rescue_cancel]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_repeated_active_observation_does_not_reset_obstruction_timer
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-False]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[FIRE-True]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_building_recovery_requires_mode_specific_evidence[POWER_FAILURE-True]
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_obstruction_cannot_be_resolved_until_it_clears
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_connection_loss_remains_reconcilable_after_higher_state_was_resolved
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p0_reconcile_rejected_by_active_fire_preserves_unknown_request
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_false_alarm_is_terminal_and_does_not_escalate
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_repeat_alert_links_all_four_trigger_records
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p1_incident_must_not_report_invalid_floor_as_valid_context
+FAILED tests/audit_thao_vy/test_phase_b_emergency.py::test_p2_help_confirmation_links_requests_acquired_since_original_press
+22 failed, 5 passed in 14.06s

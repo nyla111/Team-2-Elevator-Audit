@@ -1,0 +1,23 @@
+Commit: 1f600f87fc1299ccda5c4bff0592c9ce8a0d875d (production code identical to 7e1b7a6)
+DB: disabled (no conftest, sentinel DATABASE_URL)
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- <repo>/.venv/bin/python
+rootdir: <repo>
+collecting ... collected 1 item
+
+tests/audit_thao_vy/test_issue_7_realistic_at_floor.py::test_issue_7_at_floor_obstruction_clear_does_not_move_with_door_open Stopped: floor=3, door=OPEN, pending stops=[10]
+Obstruction active 4 s: floor=3, door=CLOSED
+Obstruction cleared: floor=3, door=OPEN
+Next 3 s: [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+FAILED
+
+=================================== FAILURES ===================================
+_____ test_issue_7_at_floor_obstruction_clear_does_not_move_with_door_open _____
+tests/audit_thao_vy/test_issue_7_realistic_at_floor.py:36: in test_issue_7_at_floor_obstruction_clear_does_not_move_with_door_open
+    assert not moved_open, f"E1 moved from floor {floor_after_clear} with the door OPEN: {moved_open}"
+E   AssertionError: E1 moved from floor 3 with the door OPEN: [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+E   assert not [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+=========================== short test summary info ============================
+FAILED tests/audit_thao_vy/test_issue_7_realistic_at_floor.py::test_issue_7_at_floor_obstruction_clear_does_not_move_with_door_open - AssertionError: E1 moved from floor 3 with the door OPEN: [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+assert not [(4, 'UP', 'OPEN'), (5, 'UP', 'OPEN'), (6, 'UP', 'OPEN')]
+============================== 1 failed in 2.23s ===============================
